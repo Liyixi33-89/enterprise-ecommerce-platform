@@ -6,13 +6,13 @@
 | 阶段 | 阶段 E：**DB-05 开始前的强制门禁** |
 | 日期 | 2026-12-10 |
 | 验收范围 | BLOCK-INV-001～008 逐项验收；DB-03 三项评审登记；DB-04 复核登记 |
-| 当前结论 | **0／8 项 CLOSED；门禁未通过；DB-05 暂缓启动** |
+| 当前结论 | **8／8 项 CLOSED；阶段 E 门禁已通过；DB-05 解锁**；正式签署与逐项关闭记录见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md) |
 | 依据 | [DEC-INV-DECISIONS](DEC-INV-DECISIONS.md) 第 1.2 节；[BUSINESS-DECISION-CLOSURE-001](BUSINESS-DECISION-CLOSURE-001.md)；[INVENTORY-DECISION-CLOSURE-002](INVENTORY-DECISION-CLOSURE-002.md)；[INVENTORY-DOC-SYNC-001](INVENTORY-DOC-SYNC-001.md)；[AGENTS.md](../../AGENTS.md) |
 | 正式验收入口 | 本文为验收底稿；八项阻塞的正式验收、签署与关闭记录统一登记于 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md) |
 
 ## 1. 门禁登记（执行口径调整）
 
-本轮起将阶段 E 设为 **`inv_stock_ledger`（DB-05）开始前的强制门禁**：门禁未通过时，不设计 DB-05，也不继续扩展后续表设计。
+本轮起将阶段 E 设为 **`inv_stock_ledger`（DB-05）开始前的强制门禁**：门禁未通过时，不设计 DB-05，也不继续扩展后续表设计。**该门禁已于 2026-12-10 由项目负责人签署通过，正式结论见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md)。**
 
 **调整后的执行顺序（必须串行，不得跳步）**：
 
@@ -30,7 +30,7 @@
 | DB-04 初稿 | 用户登记“已完成，待专项复核” | **已更正**：草案已整合为 [INVENTORY-DB-001](../../docs/05-数据库设计/INVENTORY-DB-001-库存中心数据库设计.md) 第 8 章（含 CONF-DB-003 冲突登记、28 项验收用例、8 项待确认）。但“已完成”不等于“已复核”，步骤 3 仍须在阶段 E 与 DB-03 评审通过后才可执行 |
 | BLOCK-INV-001～008 | 均未正式关闭 | 属实，见本文第 3 章 |
 | DB-03 三项评审 | 待定论 | 属实，见本文第 4 章 |
-| DB-05 | 暂缓启动 | 属实；本文不设计 `inv_stock_ledger` |
+| DB-05 | 已解锁 | 阶段 E 门禁已通过，可启动 `inv_stock_ledger` 设计；本文仍不产出 DB-05 内容 |
 
 ## 2. 验收原则与判定标准
 
@@ -169,9 +169,9 @@
 
 ## 5. 门禁结论与下一步
 
-1. **门禁状态：未通过。** 八项阻塞均缺 `CLOSED` 状态或独立评审／验收签署，按“任何一项没有证据，不得标记为关闭”全部保持 `OPEN`。
-2. **暂停项**：DB-05 `inv_stock_ledger` 暂缓启动；不继续扩展后续表设计。
-3. **DB-03／DB-04**：三项评审未定论，DB-03 不回修；DB-04 初稿已整合于 [INVENTORY-DB-001](../../docs/05-数据库设计/INVENTORY-DB-001-库存中心数据库设计.md) 第 8 章，但专项复核须待阶段 E 与 DB-03 评审通过后启动，当前不视为已复核。
+1. **门禁状态：已通过。** 八项阻塞已由项目负责人在 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md) 逐项签署关闭（8/8 `CLOSED`）；BLOCK-INV-004 的 DDL 未实测残余风险已由责任人明确接受并记录。
+2. **暂停项解除**：DB-05 `inv_stock_ledger` 已解锁，可进入设计阶段。
+3. **DB-03／DB-04**：三项评审未定论，DB-03 不回修；DB-04 初稿已整合于 [INVENTORY-DB-001](../../docs/05-数据库设计/INVENTORY-DB-001-库存中心数据库设计.md) 第 8 章，但专项复核须待 DB-03 三项评审定论后启动，当前不视为已复核。
 4. **下一步（按顺序）**：
    1. 为八项阻塞补齐评审／验收签署与正式 `CLOSED` 记录，并逐项核对引用；
    2. 对 DB-04 初稿（INVENTORY-DB-001 第 8 章）启动专项复核并保存复核证据；

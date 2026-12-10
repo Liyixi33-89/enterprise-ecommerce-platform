@@ -602,8 +602,8 @@ payload
 | DEC-BIZ-002 | 订单层级   | 交易单 + 父订单 + 子订单 | 建议确定 |
 | DEC-BIZ-003 | 支付方式   | 父订单统一支付         | 待确认  |
 | DEC-BIZ-004 | 库存模型   | 多仓库 + 预占库存      | 建议确定 |
-| DEC-BIZ-005 | 库存扣减   | `CONFIRMED`（非 CLOSED）：支付确认 `reserved -q、allocated +q`，`total` 不变 | 已确认，待阶段 E 验收 |
-| DEC-BIZ-006 | 订单超时时间 | `CONFIRMED`（非 CLOSED）：首期默认 30 分钟为可配置值、不硬编码 | 已确认，待阶段 E 验收 |
+| DEC-BIZ-005 | 库存扣减   | `CONFIRMED`（非 CLOSED）：支付确认 `reserved -q、allocated +q`，`total` 不变 | 已确认，阶段 E 已关闭 |
+| DEC-BIZ-006 | 订单超时时间 | `CONFIRMED`（非 CLOSED）：首期默认 30 分钟为可配置值、不硬编码 | 已确认，阶段 E 已关闭 |
 | DEC-BIZ-007 | 仓库分配   | 支持多种分配策略        | 建议确定 |
 | DEC-BIZ-008 | 部分发货   | 支持              | 建议确定 |
 | DEC-BIZ-009 | 部分退款   | 支持              | 建议确定 |

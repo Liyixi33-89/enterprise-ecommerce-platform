@@ -48,7 +48,7 @@ ORDER-001 第十四章给出的公式为：
 
 | 编号 | 事项 | 状态 |
 |---|---|---|
-| DEC-BIZ-005 | 支付确认扣减时点 | `CONFIRMED`（非 CLOSED）：支付转 `allocated`、出库减 `total`；待阶段 E 验收 |
+| DEC-BIZ-005 | 支付确认扣减时点 | `CONFIRMED`（非 CLOSED）：支付转 `allocated`、出库减 `total`；阶段 E 已关闭 |
 | DEC-INV-002 | TRADE-001 的 Saga 编排 vs 同库订单/库存/券一事务 | OPEN，需交叉评审 |
 | DEC-INV-003 | 单行拆多仓/多履约单的库存分配粒度 | OPEN，依赖 DEC-BIZ-011 |
 | DEC-INV-004 | 库存预占有效期与支付超时配置 | OPEN，依赖 DEC-BIZ-006 |
@@ -383,10 +383,10 @@ available_stock = total_stock - reserved_stock - allocated_stock - locked_stock
 |---|---|---|
 | DEC-INV-001 | 库存公式纳入 allocated（P0） | **待确认，DDL 前必须关闭** |
 | DEC-INV-002 | Saga 编排 vs 同库事务边界 | 待确认 |
-| DEC-INV-003 | 单行拆多仓/多履约单 | `CONFIRMED`（非 CLOSED，2026-12-10）：首期开放受控一明细多仓；见 INVENTORY-DECISION-CLOSURE-002，待阶段 E 验收 |
+| DEC-INV-003 | 单行拆多仓/多履约单 | `CONFIRMED`（非 CLOSED，2026-12-10）：首期开放受控一明细多仓；见 INVENTORY-DECISION-CLOSURE-002，阶段 E 已关闭 |
 | DEC-INV-004 | 预占有效期配置 | 待确认（数值已由 DEC-BIZ-006 确认，配置归属待验收） |
 | DEC-INV-005 | 寄售/第三方仓所有权 | 待确认 |
-| DEC-INV-006 | 库存流水保留周期与归档 | `CONFIRMED`（非 CLOSED，2026-12-10）：首期不归档、周期待定；见 INVENTORY-DECISION-CLOSURE-002，待阶段 E 验收 |
+| DEC-INV-006 | 库存流水保留周期与归档 | `CONFIRMED`（非 CLOSED，2026-12-10）：首期不归档、周期待定；见 INVENTORY-DECISION-CLOSURE-002，阶段 E 已关闭 |
 
 > **状态同步记录（阶段 E 预核查）**：DEC-INV-003／006 原为“待确认”，已按 INVENTORY-DECISION-CLOSURE-002 同步为 `CONFIRMED`（非 CLOSED）；DEC-INV-001／002／004／005 仍为待确认。状态同步不等于阻塞关闭。
 

@@ -9,7 +9,7 @@
 | 关闭范围 | **原始** DEC-INV-003（单明细多仓）、**原始** DEC-INV-006（库存流水保留周期与归档） |
 | 编号说明 | 两项均保留库内原始编号，**不迁移、不与草案 DEC-INV-103／113 合并** |
 | 确认依据 | 用户治理指令中给出的三层次决策建议与归档原则，以及回复“继续” |
-| 边界原则 | 决策确认 ≠ 阻塞关闭；BLOCK-INV-004／005 仍为 OPEN，须待阶段 D 同步与阶段 E 验收后关闭 |
+| 边界原则 | 决策确认 ≠ 阻塞关闭；BLOCK-INV-004／005 已由阶段 E 验收签署关闭，见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md) |
 | 前序文档 | [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md)、[INVENTORY-001](../03-核心业务中心PRD/INVENTORY-001-库存中心PRD.md) 第 7.3／9.1／14 章 |
 
 ## 1. 修订前后依据（保留历史）
@@ -60,7 +60,7 @@
 
 [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md) 治理表中这两行的 `decision_status` 应同步为 `CONFIRMED`（本次仅登记，实际字段更新见第 6 章同步动作）。
 
-## 5. 阻塞关闭状态（仍为 OPEN）
+## 5. 阻塞关闭状态（阶段 E 已关闭）
 
 | 阻塞 | 关闭条件 | 当前 |
 |---|---|---|
@@ -77,4 +77,4 @@
 | DEC-INV-DECISIONS.md | DEC-INV-110／113 条目 | 依赖“库内 DEC-INV-003／006”的 OPEN 说明改为已由本记录消除 |
 | INVENTORY-DB-001 设计 | DB-04、DB-05 | 一明细多仓结构与“首期不归档”原则进入复核；分区周期仍不固化 |
 
-> 本文只完成决策确认。必须等阶段 D 文档同步与阶段 E 验收证据齐全后，才能将 BLOCK-INV-004／005 标记 `CLOSED`。`verify_docs.py` 的 PASS 仅为结构检查，不构成决策关闭依据。
+> 本文记录决策确认。阶段 D 文档同步与阶段 E 验收证据已齐全，BLOCK-INV-004／005 已于 2026-12-10 由项目负责人签署关闭，见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md)。`verify_docs.py` 的 PASS 仅为结构检查，不构成决策关闭依据。

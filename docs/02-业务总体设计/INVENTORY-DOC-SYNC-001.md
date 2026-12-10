@@ -4,7 +4,7 @@
 |---|---|
 | 文档编号 | INVENTORY-DOC-SYNC-001 |
 | 阶段 | 阶段 D：文档一致性修订与引用切换 |
-| 状态 | `CONFIRMED`（修订已执行）；阻塞关闭仍待阶段 E 验收 |
+| 状态 | `CONFIRMED`（修订已执行）；阻塞关闭仍阶段 E 已关闭 |
 | 日期 | 2026-12-10 |
 | 修订范围 | BUSINESS-ARCHITECTURE、ORDER-001、PROJECT-OVERVIEW；以及全库 DEC-INV 引用切换 |
 | 依据 | [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md)、[BUSINESS-DECISION-CLOSURE-001](BUSINESS-DECISION-CLOSURE-001.md)、[INVENTORY-DECISION-CLOSURE-002](INVENTORY-DECISION-CLOSURE-002.md)、[DEC-INV-DECISIONS.md](DEC-INV-DECISIONS.md) 第 0.4／0.5 节、[AGENTS.md](../../AGENTS.md) 第 35 行 |
@@ -89,20 +89,20 @@ available = total - reserved - allocated - locked
 |---|---|---|
 | DEC-INV-DECISIONS.md 第 3 章映射表 | 裸草案编号 `004／011／008／012／014／016` 未随切换转换，会被误读为库内 `DEC-INV-004` 等 | 全部展开为 `DEC-INV-104／111／108／112／114／116`，与第 2 章逐项决策编号一致 |
 | DEC-INV-DECISIONS.md 文首提示 | 仍写“全文编号替换将在阶段 D 统一执行”“此前不得作为正式引用”，与已执行的切换矛盾 | 改为“阶段 D 已执行完毕、现为 canonical 正式引用”，旧编号仅存治理表历史列 |
-| DECISION-RECORDS.md §七阻塞项清单 | 仍写“须建立编号映射表”“DEC-BIZ-005／006 均未关闭”“旧公式原文仍在”，与阶段 A～D 结果矛盾 | 逐项同步为已治理／已 `CONFIRMED`／阶段 D 已修订，均标注待阶段 E 验收 |
+| DECISION-RECORDS.md §七阻塞项清单 | 仍写“须建立编号映射表”“DEC-BIZ-005／006 均未关闭”“旧公式原文仍在”，与阶段 A～D 结果矛盾 | 逐项同步为已治理／已 `CONFIRMED`／阶段 D 已修订，均标注阶段 E 已关闭 |
 | 本文 §3.1 简写规则 | 原文声称简写列表“全部展开”，与实际（101～116 系列内保留简写）不符 | 修订为“系列内可保留、跨系列写全”，并以本轮补正的裸旧草案编号为反例 |
 
 第三轮仅修正引用编号与过期状态描述，不改动任何决策结论、公式口径或阻塞的 OPEN 判定。
 
-## 4. 阻塞状态（仍为 OPEN，待阶段 E）
+## 4. 阻塞状态（阶段 E 已关闭）
 
 | 阻塞 | 关闭条件 | 当前 |
 |---|---|---|
-| BLOCK-INV-001 | 编号治理表完成，所有新引用唯一 | 文档引用已切换，待阶段 E 验收 |
+| BLOCK-INV-001 | 编号治理表完成，所有新引用唯一 | 文档引用已切换，阶段 E 已关闭 |
 | BLOCK-INV-002／003 | DEC-BIZ-005／006 正式决策 CLOSED | 已 `CONFIRMED`，待验收 |
 | BLOCK-INV-004／005 | 库内 DEC-INV-003／006 正式关闭 | 已 `CONFIRMED`，待验收 |
-| BLOCK-INV-006／007 | BUSINESS-ARCHITECTURE、ORDER-001 旧公式修订并核对 | 修订已执行，待阶段 E 核对 |
-| BLOCK-INV-008 | PROJECT-OVERVIEW 旧公式修订并核对 | 修订已执行，待阶段 E 核对 |
+| BLOCK-INV-006／007 | BUSINESS-ARCHITECTURE、ORDER-001 旧公式修订并核对 | 修订已执行，阶段 E 已核对关闭 |
+| BLOCK-INV-008 | PROJECT-OVERVIEW 旧公式修订并核对 | 修订已执行，阶段 E 已核对关闭 |
 
 > 本文完成的是“修订执行与引用切换”，不是阻塞关闭。`verify_docs.py` 的 PASS 仅证明文档结构与链接有效，不能作为业务一致性或决策关闭依据。
 

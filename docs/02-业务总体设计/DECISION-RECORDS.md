@@ -209,7 +209,7 @@ DEC-BIZ-012	平台自营库存	建议确定	独立经营主体库存归属
 
 - DEC-BIZ-005 修订前：`建议确定 | 支付成功后确认销售库存扣减，实物出库另记`。修订后：`CONFIRMED | 支付确认 reserved -q、allocated +q，total 不变`；禁止按“`on_hand_qty` 与 `reserved_qty` 同时减少”的草案口径解释。
 - DEC-BIZ-006 修订前：`待确认 | 暂定 30 分钟作为设计参数`。修订后：`CONFIRMED | 首期默认 30 分钟为可配置值，不写死在代码/DDL，配置权威归交易/订单业务规则`。
-- 两项均为 `CONFIRMED` 而非 `CLOSED`；BLOCK-INV-002／003 仍为 OPEN，须待阶段 D 文档同步与阶段 E 验收证据齐全后关闭。
+- 两项决策状态为 `CONFIRMED`；对应阻塞 BLOCK-INV-002／003 已由阶段 E 正式验收签署关闭（`CLOSED`），见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md)。
 
 四、下一阶段：核心交易域详细设计
 阶段三
@@ -416,7 +416,7 @@ BA-020	核心交易中心职责边界明确	已覆盖
 | DEC-INV-103 | 库存数量模型 | **否决草案模型，按基线修正（P0）** |
 | DEC-INV-104 | 可售库存计算 | 计算字段确认，公式修正（P0） |
 | DEC-INV-105 | 多 SKU 原子预占 | 确认 |
-| DEC-INV-106 | 预占有效期 | 机制确认；30 分钟首期默认值已由 DEC-BIZ-006 `CONFIRMED`（非 CLOSED），配置不硬编码，待阶段 E 验收 |
+| DEC-INV-106 | 预占有效期 | 机制确认；30 分钟首期默认值已由 DEC-BIZ-006 `CONFIRMED`（非 CLOSED），配置不硬编码，阶段 E 已关闭 |
 | DEC-INV-107 | 库存确认时机 | 时点确认；扣减动作按基线修正（P0） |
 | DEC-INV-108 | 实物库存账本 | 业务区分确认；不设第二套可写权威账本 |
 | DEC-INV-109 | 多仓分配 | 确认 |
@@ -430,9 +430,9 @@ BA-020	核心交易中心职责边界明确	已覆盖
 
 **DDL 前阻塞项（七项，详见 [正式决策记录](DEC-INV-DECISIONS.md) 第 1.2 节“前置阻塞项正式核查表”；状态已同步至阶段 D）**：
 
-1. BLOCK-INV-001：草案 16 项与库内 6 项 DEC-INV **编号冲突**已由 [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md) 治理：草案迁移为 `DEC-INV-101～116`，库内保留 `DEC-INV-001～006`；全库引用切换已由阶段 D 执行，待阶段 E 验收。
-2. BLOCK-INV-002／003：DEC-BIZ-005（库存扣减时点）、DEC-BIZ-006（30 分钟配置）已由 [BUSINESS-DECISION-CLOSURE-001](BUSINESS-DECISION-CLOSURE-001.md) 确认（`CONFIRMED`，非 CLOSED），待阶段 E 验收。
+1. BLOCK-INV-001：草案 16 项与库内 6 项 DEC-INV **编号冲突**已由 [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md) 治理：草案迁移为 `DEC-INV-101～116`，库内保留 `DEC-INV-001～006`；全库引用切换已由阶段 D 执行，阶段 E 已关闭。
+2. BLOCK-INV-002／003：DEC-BIZ-005（库存扣减时点）、DEC-BIZ-006（30 分钟配置）已由 [BUSINESS-DECISION-CLOSURE-001](BUSINESS-DECISION-CLOSURE-001.md) 确认（`CONFIRMED`，非 CLOSED），阶段 E 已关闭。
 3. BLOCK-INV-004／005：库内 DEC-INV-003（单明细多仓）、DEC-INV-006（流水归档）已由 `INVENTORY-DECISION-CLOSURE-002` 确认（`CONFIRMED`，非 CLOSED）；不得用 16 项中的其他编号自动替代关闭。
-4. BLOCK-INV-006／007：BUSINESS-ARCHITECTURE 第 6 章、ORDER-001 第 14 章（及 PROJECT-OVERVIEW）旧公式已由阶段 D（[INVENTORY-DOC-SYNC-001](INVENTORY-DOC-SYNC-001.md)）按正式决策记录第 0.5 节 PREM-001 修订并保留修订前后依据，待阶段 E 核对；草案 `on_hand` 模型与“支付扣销售账本、出库扣物理账本”口径**不获批准**。
+4. BLOCK-INV-006／007：BUSINESS-ARCHITECTURE 第 6 章、ORDER-001 第 14 章（及 PROJECT-OVERVIEW）旧公式已由阶段 D（[INVENTORY-DOC-SYNC-001](INVENTORY-DOC-SYNC-001.md)）按正式决策记录第 0.5 节 PREM-001 修订并保留修订前后依据，阶段 E 已核对关闭；草案 `on_hand` 模型与“支付扣销售账本、出库扣物理账本”口径**不获批准**。
 
-七项关闭并复核前，`INVENTORY-DB-001` 暂缓启动，不得生成 DDL。
+七项阻塞已由阶段 E 验收关闭（见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md)），`INVENTORY-DB-001` 可继续推进；但核心域 PRD 未冻结前仍不得生成可执行 DDL。

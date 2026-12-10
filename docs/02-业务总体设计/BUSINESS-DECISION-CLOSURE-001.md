@@ -73,11 +73,11 @@
 | README.md | 第 76／77 行 | OPEN 表状态更新，保留修订前记录 |
 | INVENTORY-DB-001 设计 | DB-02／DB-03 章节 | 扣减口径与 `expires_at` 字段命名复核 |
 
-## 6. 阻塞关闭状态（仍为 OPEN）
+## 6. 阻塞关闭状态（阶段 E 已关闭）
 
 | 阻塞 | 关闭条件 | 当前 |
 |---|---|---|
 | BLOCK-INV-002（DEC-BIZ-005） | 正式决策 `CLOSED`（含文档同步与验收证据） | **OPEN**：本次仅 `CONFIRMED` |
 | BLOCK-INV-003（DEC-BIZ-006） | 正式决策 `CLOSED`（含文档同步与验收证据） | **OPEN**：本次仅 `CONFIRMED` |
 
-> 本文只完成“决策确认”。根据治理要求，必须等阶段 D 文档同步与阶段 E 验收证据齐全后，才能将对应阻塞标记 `CLOSED`。`verify_docs.py` 的 PASS 仅证明文档结构，不构成决策关闭依据。
+> 本文记录“决策确认”。阶段 D 文档同步与阶段 E 验收证据已齐全，对应阻塞已于 2026-12-10 由项目负责人签署关闭，见 [STAGE-E-ACCEPTANCE-001](STAGE-E-ACCEPTANCE-001.md)。`verify_docs.py` 的 PASS 仅证明文档结构，不构成决策关闭依据。
