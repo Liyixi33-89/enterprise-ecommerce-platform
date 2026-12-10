@@ -932,10 +932,10 @@ Idempotency-Key: 业务幂等键
 | DEC-TRADE-001 | 交易拆单依据     | 按经营主体拆分           |
 | DEC-TRADE-002 | 混合商品库存预占策略 | 全量成功才创建订单         |
 | DEC-TRADE-003 | 价格变化处理     | 必须用户重新确认          |
-| DEC-TRADE-004 | 交易超时时间     | 暂定 30 分钟          |
+| DEC-TRADE-004 | 交易超时时间     | 首期默认 30 分钟为可配置值（DEC-BIZ-006 `CONFIRMED`，非 CLOSED；不硬编码），待阶段 E 验收 |
 | DEC-TRADE-005 | 交易补偿方式     | Saga 编排 + 持久化补偿任务 |
 | DEC-TRADE-006 | 交易事件可靠性    | Outbox + RocketMQ |
-| DEC-TRADE-007 | 库存预占有效期    | 与订单支付超时统一配置       |
+| DEC-TRADE-007 | 库存预占有效期    | 与订单支付超时统一配置（DEC-BIZ-006 已 `CONFIRMED`，非 CLOSED）；释放前须核实支付权威结果 |
 | DEC-TRADE-008 | 交易提交方式     | 同步编排，持久化状态，超时可查询  |
 
 ### **需要特别处理的三个问题**
