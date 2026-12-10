@@ -23,10 +23,12 @@ Enterprise E-Commerce Transaction & Fulfillment Platform
 | 总体规划 | [PROJECT-OVERVIEW](docs/01-项目总体规划/PROJECT-OVERVIEW.md) | 已完成：原始范围、15 个业务模块、业务闭环、不变量 |
 | 业务总体设计 | [BUSINESS-ARCHITECTURE](docs/02-业务总体设计/BUSINESS-ARCHITECTURE.md) | 已完成：参与主体、领域边界、订单层级、库存/支付/履约/售后规则 |
 | 决策记录 | [DECISION-RECORDS](docs/02-业务总体设计/DECISION-RECORDS.md) | 已完成：DEC-BIZ-001 关闭；经营主体、商品/库存/资金归属修订 |
-| 决策记录 | [DEC-INV-001～016 正式决策记录](docs/02-业务总体设计/DEC-INV-DECISIONS.md) | 已完成：草案 16 项逐项裁决；编号待按治理表切换，暂不可作无歧义引用 |
+| 决策记录 | [DEC-INV-101～116 正式决策记录](docs/02-业务总体设计/DEC-INV-DECISIONS.md) | 已完成：草案 16 项逐项裁决；阶段 D 已完成编号引用切换，现为 canonical 引用 |
 | 决策记录 | [INVENTORY-DECISION-MAPPING-001](docs/02-业务总体设计/INVENTORY-DECISION-MAPPING-001.md) | 阶段 A 产物，`PROPOSED`：原始 6 项保留，草案 16 项拟迁 DEC-INV-101～116 |
 | 决策记录 | [BUSINESS-DECISION-CLOSURE-001](docs/02-业务总体设计/BUSINESS-DECISION-CLOSURE-001.md) | 阶段 B 产物，`CONFIRMED`：DEC-BIZ-005／006 已确认，非 CLOSED |
 | 决策记录 | [INVENTORY-DECISION-CLOSURE-002](docs/02-业务总体设计/INVENTORY-DECISION-CLOSURE-002.md) | 阶段 C 产物，`CONFIRMED`：原始 DEC-INV-003／006 已确认，非 CLOSED |
+| 决策记录 | [INVENTORY-DOC-SYNC-001](docs/02-业务总体设计/INVENTORY-DOC-SYNC-001.md) | 阶段 D 产物：三份文档旧公式修订 + DEC-INV 引用切换；阻塞仍待阶段 E 验收 |
+| 决策记录 | [INVENTORY-DB-BLOCKER-CLOSURE-001](docs/02-业务总体设计/INVENTORY-DB-BLOCKER-CLOSURE-001.md) | 阶段 E 产物：**DB-05 前强制门禁**；BLOCK-INV-001～008 逐项验收结论为 0/8 CLOSED，门禁未通过，DB-05 暂缓 |
 | 核心域 PRD | [TRADE-001 交易中心](docs/03-核心业务中心PRD/TRADE-001-交易中心PRD.md) | 已完成：交易规则、金额分摊、编排、状态机、补偿、接口与验收 |
 | 核心域 PRD | [ORDER-001 订单中心](docs/03-核心业务中心PRD/ORDER-001-订单中心PRD.md) | 规划中：订单层级与状态机 |
 | 核心域 PRD | [INVENTORY-001 库存中心](docs/03-核心业务中心PRD/INVENTORY-001-库存中心PRD.md) | 规划中：库存所有权与并发控制 |
@@ -39,7 +41,7 @@ Enterprise E-Commerce Transaction & Fulfillment Platform
 | 领域模型 | [库存状态机](docs/04-领域模型/INVENTORY-STATE-MACHINE.md) | 规划中 |
 | 数据库设计 | [数据库总览](docs/05-数据库设计/DATABASE-OVERVIEW.md) | 规划中 |
 | 数据库设计 | [表设计](docs/05-数据库设计/TABLE-DESIGN.md) | 规划中 |
-| 数据库设计 | [INVENTORY-DB-001 库存中心数据库设计](docs/05-数据库设计/INVENTORY-DB-001-库存中心数据库设计.md) | 设计草案：临时编号映射 + 显式决策引用 + 待确认项隔离；DB-01／DB-02 已出稿，**非可执行脚本** |
+| 数据库设计 | [INVENTORY-DB-001 库存中心数据库设计](docs/05-数据库设计/INVENTORY-DB-001-库存中心数据库设计.md) | 设计草案：临时编号映射 + 显式决策引用 + 待确认项隔离；DB-01～DB-04 已出稿（DB-03 含 CONF-DB-002、DB-04 含 CONF-DB-003 冲突登记），**非可执行脚本**；DB-05 暂缓 |
 | 数据库设计 | [INVENTORY-DB-001 设计提纲](docs/05-数据库设计/INVENTORY-DB-001-设计提纲.md) | 早期提纲，已被上者取代，仅作追溯 |
 
 ## 目标目录结构
@@ -82,7 +84,7 @@ docs/
 | DEC-INV 公式修正 | 用户已确认“整体认可但有部分决策需修改”：草案 `on_hand` 模型不获批准，以库内 PRD 的 `total/reserved/allocated/locked` 为准 | P0 阻塞，冻结范围见 [正式决策记录](docs/02-业务总体设计/DEC-INV-DECISIONS.md) 第 0.4 节 |
 | 基线同步 | 兄弟项目 `enterprise-ecommerce-platform` 的 ADR-001 仍记载“首期单平台自营”，需新开 ADR 同步 DEC-BIZ-001 | 需授权 |
 
-库存中心 DDL 前置阻塞共 **八项（BLOCK-INV-001～008）**，详见 [正式决策记录](docs/02-业务总体设计/DEC-INV-DECISIONS.md) 第 1.2 节及治理路线；其中 BLOCK-INV-008 为 PROJECT-OVERVIEW 旧公式同步。阶段 A（编号治理）与阶段 B（DEC-BIZ-005／006 决策确认）已出草案，但**所有阻塞仍为 OPEN**。BUSINESS-ARCHITECTURE、ORDER-001、PROJECT-OVERVIEW 的旧公式须按 PREM-001 校正，**不得**按“双账本按支付扣销售账本”口径同步。**DB-03～DB-10 暂缓**，DB-01／DB-02 保留为待复核草案。
+库存中心 DDL 前置阻塞共 **八项（BLOCK-INV-001～008）**，详见 [正式决策记录](docs/02-业务总体设计/DEC-INV-DECISIONS.md) 第 1.2 节及治理路线；其中 BLOCK-INV-008 为 PROJECT-OVERVIEW 旧公式同步。阶段 A（编号治理）、阶段 B（DEC-BIZ-005／006 决策确认）、阶段 C（库内 DEC-INV-003／006 确认）与阶段 D（三份文档旧公式按 PREM-001 修订 + DEC-INV 引用切换）已出草案，但**所有阻塞仍为 OPEN**，待阶段 E 验收。旧公式**不得**按“双账本按支付扣销售账本”口径同步。**DB-03 已按 CONF-DB-002 出设计草案**（仍非可执行、未正式评审）；DB-04～DB-10 暂缓，DB-01／DB-02 保留为待复核草案。
 
 ## 当前可执行检查
 
@@ -94,8 +96,10 @@ python scripts/verify_docs.py
 
 仅检查必备文档、本地 Markdown 链接和关键基线锚点；不验证应用、数据库或业务正确性。
 
-## 下一步
+## 下一步（DB-05 前强制门禁，必须串行）
 
-1. 关闭 DEC-BIZ-002 / DEC-BIZ-003，并新开 ADR 同步混合经营基线。
-2. 输出 ORDER-001 订单中心 PRD。
-3. 输出 INVENTORY-001、PAYMENT-001 PRD 与核心状态机后，再进入数据库设计。
+1. **阶段 E**：为 BLOCK-INV-001～008 补齐正式 `CLOSED` 记录与评审／验收签署，逐项核对引用；当前 0/8 CLOSED，见 [INVENTORY-DB-BLOCKER-CLOSURE-001](docs/02-业务总体设计/INVENTORY-DB-BLOCKER-CLOSURE-001.md)。
+2. **DB-03 专项评审**：定论 DB03-R-001（`uk_trade_no`）、DB03-R-008（异常状态承载）、DB03-R-005（支付／超时裁决），并回修 DB-03 设计。
+3. **DB-04 专项复核**：补齐 DB-04 设计文档（仓库内尚无），复核多仓明细模型、数量一致性与 DB-03 状态变更规则。
+4. **阶段 E 复核**：重新检查八项阻塞是否真正关闭，核对引用与验证证据。
+5. **DB-05**：以上全部通过后，才设计 `inv_stock_ledger`；未通过前暂缓启动。
