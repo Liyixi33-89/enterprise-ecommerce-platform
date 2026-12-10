@@ -28,7 +28,8 @@ Enterprise E-Commerce Transaction & Fulfillment Platform
 | 决策记录 | [BUSINESS-DECISION-CLOSURE-001](docs/02-业务总体设计/BUSINESS-DECISION-CLOSURE-001.md) | 阶段 B 产物，`CONFIRMED`：DEC-BIZ-005／006 已确认，非 CLOSED |
 | 决策记录 | [INVENTORY-DECISION-CLOSURE-002](docs/02-业务总体设计/INVENTORY-DECISION-CLOSURE-002.md) | 阶段 C 产物，`CONFIRMED`：原始 DEC-INV-003／006 已确认，非 CLOSED |
 | 决策记录 | [INVENTORY-DOC-SYNC-001](docs/02-业务总体设计/INVENTORY-DOC-SYNC-001.md) | 阶段 D 产物：三份文档旧公式修订 + DEC-INV 引用切换；阻塞仍待阶段 E 验收 |
-| 决策记录 | [INVENTORY-DB-BLOCKER-CLOSURE-001](docs/02-业务总体设计/INVENTORY-DB-BLOCKER-CLOSURE-001.md) | 阶段 E 产物：**DB-05 前强制门禁**；BLOCK-INV-001～008 逐项验收结论为 0/8 CLOSED，门禁未通过，DB-05 暂缓 |
+| 决策记录 | [INVENTORY-DB-BLOCKER-CLOSURE-001](docs/02-业务总体设计/INVENTORY-DB-BLOCKER-CLOSURE-001.md) | 阶段 E 底稿：**DB-05 前强制门禁**；0/8 CLOSED，门禁未通过，DB-05 暂缓 |
+| 决策记录 | [STAGE-E-ACCEPTANCE-001](docs/02-业务总体设计/STAGE-E-ACCEPTANCE-001.md) | 阶段 E 正式验收总记录：五态关闭标准、八项逐项验收模板、三批次执行计划、全文检索证据；签署栏待责任人填写，阶段 E = `OPEN` |
 | 核心域 PRD | [TRADE-001 交易中心](docs/03-核心业务中心PRD/TRADE-001-交易中心PRD.md) | 已完成：交易规则、金额分摊、编排、状态机、补偿、接口与验收 |
 | 核心域 PRD | [ORDER-001 订单中心](docs/03-核心业务中心PRD/ORDER-001-订单中心PRD.md) | 规划中：订单层级与状态机 |
 | 核心域 PRD | [INVENTORY-001 库存中心](docs/03-核心业务中心PRD/INVENTORY-001-库存中心PRD.md) | 规划中：库存所有权与并发控制 |
