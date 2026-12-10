@@ -405,34 +405,34 @@ BA-020	核心交易中心职责边界明确	已覆盖
 
 下一份正式设计文档应为：TRADE-001-交易中心PRD.md，建议继续把它细化到功能需求、业务规则、接口定义、数据模型、状态机、异常补偿和验收用例。
 
-## 七、库存中心 DEC-INV-001～016 正式决策记录（索引）
+## 七、库存中心 DEC-INV-101～116 正式决策记录（索引）
 
 用户提交的 INVENTORY-001 V1.0 草案第 14 章列出 16 项待确认决策，已逐项评审并形成[正式决策记录](DEC-INV-DECISIONS.md)。用户已于 2026-12-10 确认本轮方案为“整体认可，但有部分决策需要修改”，冻结范围见该记录第 0.4 节。本节仅作索引，**不改动任何 DEC-BIZ 决策状态**。
 
 | 编号 | 事项 | 裁决 |
 |---|---|---|
-| DEC-INV-001 | 库存归属模型 | 修正后确认（对齐 owner_entity_id / PLATFORM_SELF） |
-| DEC-INV-002 | 库存账户唯一维度 | 修正后确认（加入 tenant_id、stock_status） |
-| DEC-INV-003 | 库存数量模型 | **否决草案模型，按基线修正（P0）** |
-| DEC-INV-004 | 可售库存计算 | 计算字段确认，公式修正（P0） |
-| DEC-INV-005 | 多 SKU 原子预占 | 确认 |
-| DEC-INV-006 | 预占有效期 | 机制确认；30 分钟数值未冻结，依赖 DEC-BIZ-006 |
-| DEC-INV-007 | 库存确认时机 | 时点确认；扣减动作按基线修正（P0） |
-| DEC-INV-008 | 实物库存账本 | 业务区分确认；不设第二套可写权威账本 |
-| DEC-INV-009 | 多仓分配 | 确认 |
-| DEC-INV-010 | 部分预占 | 原子性确认；单明细多仓粒度 OPEN |
-| DEC-INV-011 | 库存并发控制 | 确认（条件随公式修正） |
-| DEC-INV-012 | Redis 定位 | 确认 |
-| DEC-INV-013 | 库存流水 | 只追加原则确认；保留周期 OPEN |
-| DEC-INV-014 | 库存异常修复 | 确认 |
-| DEC-INV-015 | 退货库存处理 | 确认 |
-| DEC-INV-016 | 首期批次库存 | 确认（预留不实现） |
+| DEC-INV-101 | 库存归属模型 | 修正后确认（对齐 owner_entity_id / PLATFORM_SELF） |
+| DEC-INV-102 | 库存账户唯一维度 | 修正后确认（加入 tenant_id、stock_status） |
+| DEC-INV-103 | 库存数量模型 | **否决草案模型，按基线修正（P0）** |
+| DEC-INV-104 | 可售库存计算 | 计算字段确认，公式修正（P0） |
+| DEC-INV-105 | 多 SKU 原子预占 | 确认 |
+| DEC-INV-106 | 预占有效期 | 机制确认；30 分钟首期默认值已由 DEC-BIZ-006 `CONFIRMED`（非 CLOSED），配置不硬编码，待阶段 E 验收 |
+| DEC-INV-107 | 库存确认时机 | 时点确认；扣减动作按基线修正（P0） |
+| DEC-INV-108 | 实物库存账本 | 业务区分确认；不设第二套可写权威账本 |
+| DEC-INV-109 | 多仓分配 | 确认 |
+| DEC-INV-110 | 部分预占 | 原子性确认；单明细多仓粒度已由库内 DEC-INV-003 关闭 |
+| DEC-INV-111 | 库存并发控制 | 确认（条件随公式修正） |
+| DEC-INV-112 | Redis 定位 | 确认 |
+| DEC-INV-113 | 库存流水 | 只追加原则确认；归档由库内 DEC-INV-006 关闭（首期不归档，具体周期待后续决策） |
+| DEC-INV-114 | 库存异常修复 | 确认 |
+| DEC-INV-115 | 退货库存处理 | 确认 |
+| DEC-INV-116 | 首期批次库存 | 确认（预留不实现） |
 
-**DDL 前阻塞项（七项，详见 [正式决策记录](DEC-INV-DECISIONS.md) 第 1.2 节“前置阻塞项正式核查表”）**：
+**DDL 前阻塞项（七项，详见 [正式决策记录](DEC-INV-DECISIONS.md) 第 1.2 节“前置阻塞项正式核查表”；状态已同步至阶段 D）**：
 
-1. BLOCK-INV-001：草案 16 项与库内 6 项 DEC-INV **编号冲突**，已逐文件确认成立，须建立唯一编号映射表并择一重编号。
-2. BLOCK-INV-002／003：DEC-BIZ-005（库存扣减时点）、DEC-BIZ-006（30 分钟配置）均未正式关闭，已核对 DECISION-RECORDS、BUSINESS-ARCHITECTURE、README、TRADE-001、ORDER-001 的状态记录。
-3. BLOCK-INV-004／005：库内 DEC-INV-003（单明细多仓）、DEC-INV-006（流水归档）仍为“待确认”；不得用 16 项中的其他编号自动关闭。
-4. BLOCK-INV-006／007：BUSINESS-ARCHITECTURE 第 6 章、ORDER-001 第 14 章的旧公式原文仍在，须按正式决策记录第 0.5 节 PREM-001 校正；草案 `on_hand` 模型与“支付扣销售账本、出库扣物理账本”口径**不获批准**。
+1. BLOCK-INV-001：草案 16 项与库内 6 项 DEC-INV **编号冲突**已由 [INVENTORY-DECISION-MAPPING-001](INVENTORY-DECISION-MAPPING-001.md) 治理：草案迁移为 `DEC-INV-101～116`，库内保留 `DEC-INV-001～006`；全库引用切换已由阶段 D 执行，待阶段 E 验收。
+2. BLOCK-INV-002／003：DEC-BIZ-005（库存扣减时点）、DEC-BIZ-006（30 分钟配置）已由 [BUSINESS-DECISION-CLOSURE-001](BUSINESS-DECISION-CLOSURE-001.md) 确认（`CONFIRMED`，非 CLOSED），待阶段 E 验收。
+3. BLOCK-INV-004／005：库内 DEC-INV-003（单明细多仓）、DEC-INV-006（流水归档）已由 `INVENTORY-DECISION-CLOSURE-002` 确认（`CONFIRMED`，非 CLOSED）；不得用 16 项中的其他编号自动替代关闭。
+4. BLOCK-INV-006／007：BUSINESS-ARCHITECTURE 第 6 章、ORDER-001 第 14 章（及 PROJECT-OVERVIEW）旧公式已由阶段 D（[INVENTORY-DOC-SYNC-001](INVENTORY-DOC-SYNC-001.md)）按正式决策记录第 0.5 节 PREM-001 修订并保留修订前后依据，待阶段 E 核对；草案 `on_hand` 模型与“支付扣销售账本、出库扣物理账本”口径**不获批准**。
 
 七项关闭并复核前，`INVENTORY-DB-001` 暂缓启动，不得生成 DDL。

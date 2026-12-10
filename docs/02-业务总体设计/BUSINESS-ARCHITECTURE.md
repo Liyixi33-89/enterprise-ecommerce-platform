@@ -267,19 +267,23 @@ BUSINESS-ARCHITECTURE-001 · V1.0
 
 库存按仓库和 SKU 维度管理。
 
-建议库存字段：
+库存账本字段（销售库存账本，库存中心权威维护）：
 
-| 字段              | 含义    |
-| --------------- | ----- |
-| on_hand_qty     | 实物库存  |
-| reserved_qty    | 已预占库存 |
-| unavailable_qty | 不可售库存 |
-| available_qty   | 可售库存  |
-| version         | 乐观锁版本 |
+| 字段 | 含义 |
+| --- | --- |
+| total_stock | 仓内实物在库数量，含未支付预占与已支付待出库；支付确认不减 |
+| reserved_stock | 待支付预占数量 |
+| allocated_stock | 已支付、尚未出库的履约占用 |
+| locked_stock | 人工冻结、质检隔离、残次品等不可售数量 |
+| sold_stock | 累计出库统计，不参与当前库存公式 |
+| available_stock | 当前可售数量，计算字段，禁止业务接口独立写入 |
+| version | 乐观锁版本 |
+
+物理在库由仓储中心／WMS 独立账本维护，库存中心仅保留只读投影用于对账；**不得将销售库存账本字段解释为仓库实时物理在库数量**。
 
 计算关系：
 
-\\[ available = onHand - reserved - unavailable \\]
+\\[ available = total - reserved - allocated - locked \\]
 
 ## **6.2 库存生命周期**
 
@@ -287,12 +291,16 @@ BUSINESS-ARCHITECTURE-001 · V1.0
 
 库存操作必须有业务流水。
 
-| 操作     | 可售库存 | 预占库存 | 实物库存 |
-| ------ | ---- | ---- | ---- |
-| 初始入库   | +100 | 0    | +100 |
-| 预占 2   | -2   | +2   | 0    |
-| 确认扣减 2 | 0    | -2   | -2   |
-| 释放 2   | +2   | -2   | 0    |
+| 操作 | total | reserved | allocated | locked | sold | 可售 available | 物理账本 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 初始入库 100 | +100 | 0 | 0 | 0 | 0 | +100 | +100 |
+| 下单预占 2 | 0 | +2 | 0 | 0 | 0 | -2 | 不变 |
+| 支付确认 2 | 0 | -2 | +2 | 0 | 0 | 0（不回补） | 不变 |
+| 仓库拣货锁定 | 0 | 0 | 0 | 0 | 0 | 0 | 物理锁定 +2 |
+| 仓库实际出库 2 | -2 | 0 | -2 | 0 | +2 | 0 | -2 |
+| 取消未支付订单释放 2 | 0 | -2 | 0 | 0 | 0 | +2 | 不变 |
+
+> **禁止双扣**：支付确认只做 `reserved→allocated`，`total` 不变；仓库出库才 `total -q`，`total` 全程只减一次。
 
 注意：支付成功后的库存确认扣减只是销售库存账务变化，并不代表商品已经物理出库。真正的仓库实物出库应在履约出库环节记录，两个动作不能混为一谈。
 
@@ -308,6 +316,12 @@ BUSINESS-ARCHITECTURE-001 · V1.0
 - 库存流水不能直接修改或删除。
 - 所有库存变更必须幂等。
 - 库存预占必须有有效期。
+
+**修订记录（2026-12-10，依据 `INVENTORY-DOC-SYNC-001`）**：
+
+- 修订前字段：`on_hand_qty`（释义“实物库存”）、`reserved_qty`、`unavailable_qty`、`available_qty`；公式 `available = onHand - reserved - unavailable`；生命周期表示例为“确认扣减 2 → 可售 0、预占 -2、实物 -2”。
+- 修订后：字段改为 `total/reserved/allocated/locked/sold/available`，公式 `available = total - reserved - allocated - locked`；支付确认不减 `total`，出库才减 `total`，物理账本独立维护。
+- 修订原因：旧口径把销售账本数量等同于物理库存且缺少 `allocated`，会造成已售商品重新可售与出库重复扣减，违反 AGENTS.md 第 35 行“禁止双扣”基线。
 
 ## **6.4 库存异常场景**
 
@@ -588,8 +602,8 @@ payload
 | DEC-BIZ-002 | 订单层级   | 交易单 + 父订单 + 子订单 | 建议确定 |
 | DEC-BIZ-003 | 支付方式   | 父订单统一支付         | 待确认  |
 | DEC-BIZ-004 | 库存模型   | 多仓库 + 预占库存      | 建议确定 |
-| DEC-BIZ-005 | 库存扣减   | 支付确认后扣减销售库存     | 建议确定 |
-| DEC-BIZ-006 | 订单超时时间 | 30 分钟           | 待确认  |
+| DEC-BIZ-005 | 库存扣减   | `CONFIRMED`（非 CLOSED）：支付确认 `reserved -q、allocated +q`，`total` 不变 | 已确认，待阶段 E 验收 |
+| DEC-BIZ-006 | 订单超时时间 | `CONFIRMED`（非 CLOSED）：首期默认 30 分钟为可配置值、不硬编码 | 已确认，待阶段 E 验收 |
 | DEC-BIZ-007 | 仓库分配   | 支持多种分配策略        | 建议确定 |
 | DEC-BIZ-008 | 部分发货   | 支持              | 建议确定 |
 | DEC-BIZ-009 | 部分退款   | 支持              | 建议确定 |
