@@ -16,7 +16,7 @@
 
 | 主题 | 文件 |
 |---|---|
-| 需求范围 | `docs/01-项目总体规划/PROJECT-OVERVIEW.md` |
+| 需求范围 | `docs/01-项目总体规划/README.md`（入口）及同目录项目背景／范围／路线图／术语表；历史 PRD 见 `legacy/PROJECT-OVERVIEW.md` |
 | 业务架构 | `docs/02-业务总体设计/BUSINESS-ARCHITECTURE.md` |
 | 经营主体与决策 | `docs/02-业务总体设计/DECISION-RECORDS.md`（DEC-BIZ-001 已确认） |
 | 交易域规则 | `docs/03-核心业务中心PRD/TRADE-001-交易中心PRD.md` |
