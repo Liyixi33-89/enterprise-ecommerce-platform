@@ -50,6 +50,7 @@ Enterprise E-Commerce Transaction & Fulfillment Platform
 | 数据库设计 | [DB-05 库存流水表](docs/05-数据库设计/INVENTORY-DB-05-库存流水表.md) | `inv_stock_ledger` V1.1 第一轮审查待修正/实测，含 CONF-DB-004 |
 | 数据库设计 | [DB-06 库存调整单](docs/05-数据库设计/INVENTORY-DB-06-库存调整单.md) | `inv_stock_adjustment` V1.1 完整修订版待评审/实测，含 CONF-DB-005（含三表模型与历史 V1.0 附录） |
 | 数据库设计 | [DB-07 重试、死信与补偿表设计](docs/05-数据库设计/DB-07-重试、死信与补偿表设计.md) | DJMP 历史恢复稿，`RECOVERED_DRAFT`：仅恢复三张表名与部分字段，无 DDL、无索引、无状态枚举，正式评审未通过；编号归属见 CONF-DB-007 |
+| 数据库设计 | [DB-07 第一轮专项审查记录](docs/05-数据库设计/DB-07-第一轮专项审查记录.md) | `DB07-REVIEW-001`，`REVIEW_IN_PROGRESS`：P0 7 项／P1 3 项，0 项关闭，跨文档核对受本仓库限制未闭合 |
 | 数据库设计 | [INVENTORY-DB-001 设计提纲](docs/05-数据库设计/INVENTORY-DB-001-设计提纲.md) | 早期提纲，已被总览取代，仅作追溯 |
 
 ## 目标目录结构
